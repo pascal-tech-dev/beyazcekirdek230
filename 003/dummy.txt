@@ -1,0 +1,10 @@
+STRUCTS:
+
+It’s a convenient way to bundle multiple variables into a single one. This can be beneficial for passing variables to functions
+ (so you just have to pass one instead of many), and useful for organizing data and making code more readable.
+
+There’s only one safe way to do it: compare each field one at a time.
+
+If you clear the struct to zero first with memset()73, then it might work, though there could be weird elements 
+that might not compare as you expect74.
+

@@ -1,0 +1,46 @@
+{
+  "name": "b2school",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "init": true,
+  "capAdd": [
+    "SYS_PTRACE"
+  ],
+  "runArgs": [
+    "--name",
+    "b2school"
+  ],
+  "shutdownAction": "stopContainer",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anysphere.cpptools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "vadimcn.vscode-lldb",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "[c]": {
+          "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+        },
+        "[cpp]": {
+          "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+        },
+        "clangd.path": "/usr/bin/clangd",
+        "clangd.arguments": [
+          "--clang-tidy"
+        ],
+        "clangd.fallbackFlags": [
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic"
+        ],
+        "cmake.configureOnOpen": false
+      }
+    }
+  }
+}

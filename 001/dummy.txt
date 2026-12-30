@@ -1,0 +1,94 @@
+* index to mem is also called an address, or a location, or a pointer
+
+* variable is a name for some data that’s stored in memory at some address.
+
+* Uninitialized variables have indeterminate value. They have to be initialized or else you must assume they contain some nonsense number.
+
+* In C, 0 means “false”, and non-zero means “true”.
+
+i = i + 3;  // Addition (+) and assignment (=) operators, add 3 to i
+i = i - 8;  // Subtraction, subtract 8 from i
+i = i * 9;  // Multiplication
+i = i / 2;  // Division
+i = i % 5;  // Modulo (division remainder)
+
+i += 3;  // Same as "i = i + 3", add 3 to i
+i -= 8;  // Same as "i = i - 8"
+i *= 9;  // Same as "i = i * 9"
+i /= 2;  // Same as "i = i / 2"
+i %= 5;  // Same as "i = i % 5"
+
+ternary:
+// If x > 10, add 17 to y. Otherwise add 37 to y.
+
+y += x > 10? 17: 37;
+
+* sizeof: More particularly, it tells you the size (in bytes) that the type of a particular expression (which might be just a single variable) uses in memory.
+It’s size_t, pronounced “size tee. All we know is that it’s an unsigned integer type that can hold the size in bytes of anything you can give to sizeof.
+!! It’s the size in bytes of the type of the expression
+
+The moral of the story is this: if you want the loop to execute at least once, no matter what the loop condition, use do-while.
+
+for(;;) {  // "forever"
+    printf("I will print this again and again and again\n" );
+    printf("for all eternity until the heat-death of the universe.\n");
+
+    printf("Or until you hit CTRL-C.\n");
+}
+
+char c = 'b';
+
+switch (c) {
+    case 'a':
+        printf("It's 'a'!\n");
+        break;
+
+    case 'b':
+        printf("It's 'b'!\n");
+        break;
+
+    case 'c':
+        printf("It's 'c'!\n");
+        break;
+}
+we can do that because char can be reps as integer.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+functions:
+
+Functions can accept a variety of arguments and return a value. One important thing, though: the arguments and return value types are predeclared—because that’s how C likes it!
+
+But what’s this void thing? This is a keyword that’s used to indicate that the function accepts no arguments.
+You can also return void to indicate that you don’t return a value:
+
+!!I’d mentioned earlier that when you pass an argument to a function, a copy of that argument gets made and stored in the corresponding parameter.
+
+Function Prototypes
+So if you recall back in the ice age a few sections ago, I mentioned that you had to define the function before you used it, 
+otherwise the compiler wouldn’t know about it ahead of time, and would bomb out with an error.
+
+#include <stdio.h>
+
+int foo(void);  // This is the prototype!
+
+int main(void)
+{
+    int i;
+    
+    // We can call foo() here before its definition because the
+    // prototype has already been declared, above!
+
+    i = foo();
+    
+    printf("%d\n", i);  // 3490
+}
+
+int foo(void)  // This is the definition, just like the prototype!
+{
+    return 3490;
+}
+
+
+So, with a prototype definitely use void when you have an empty parameter list.
+
