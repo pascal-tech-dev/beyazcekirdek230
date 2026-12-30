@@ -1,0 +1,3 @@
+B
+i wrote with formatted printf, and i wrote num=17
+hellw
